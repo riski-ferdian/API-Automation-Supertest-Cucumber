@@ -1,0 +1,7 @@
+{
+  "validUser": {
+    "username": "emilys",
+    "password": "emilyspass",
+    "expiresInMins": 30
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "cucumber.glue": ["test/step_definitions/**/*.js"]
+}
