@@ -1,0 +1,61 @@
+export const allCartsSchema = {
+  type: "object",
+  properties: {
+    carts: {
+      type: "array",
+      minItems: 1,
+      items: {
+        type: "object",
+        properties: {
+          id: { type: "number" },
+          products: {
+            type: "array",
+            minItems: 1,
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "number" },
+                title: { type: "string" },
+                price: { type: "number" },
+                quantity: { type: "number" },
+                total: { type: "number" },
+                discountPercentage: { type: "number" },
+                discountedTotal: { type: "number" },
+                thumbnail: { type: "string" },
+              },
+              required: [
+                "id",
+                "title",
+                "price",
+                "quantity",
+                "total",
+                "discountPercentage",
+                "discountedTotal",
+                "thumbnail",
+              ],
+            },
+          },
+          total: { type: "number" },
+          discountedTotal: { type: "number" },
+          userId: { type: "number" },
+          totalProducts: { type: "number" },
+          totalQuantity: { type: "number" },
+        },
+        required: [
+          "id",
+          "products",
+          "total",
+          "discountedTotal",
+          "userId",
+          "totalProducts",
+          "totalQuantity",
+        ],
+      },
+    },
+    total: { type: "number", minimum: 1 },
+    skip: { type: "number" },
+    limit: { type: "number" },
+  },
+  required: ["carts", "total", "skip", "limit"],
+  additionalProperties: false,
+};
