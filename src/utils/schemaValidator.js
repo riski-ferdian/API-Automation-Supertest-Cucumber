@@ -1,7 +1,8 @@
 import Ajv from "ajv";
-import assert from "node:assert/strict";
+import assert from "assert";
 
-const ajv = new Ajv({ allErrors: true });
+// const ajv = new Ajv({ allErrors: true });
+const ajv = new Ajv();
 
 export function validateJsonSchema(schema, data) {
   const validate = ajv.compile(schema);
