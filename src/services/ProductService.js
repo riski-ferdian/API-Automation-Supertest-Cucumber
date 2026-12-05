@@ -7,6 +7,12 @@ class ProductService {
       .get("/products")
       .set(apiConfig.defaultHeaders);
   }
+
+  getProductById(productId) {
+    return request(apiConfig.baseUrl)
+      .get(`/products/${productId}`)
+      .set(apiConfig.defaultHeaders);
+  }
 }
 
 export default ProductService;
