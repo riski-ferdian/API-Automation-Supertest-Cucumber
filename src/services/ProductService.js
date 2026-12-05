@@ -13,6 +13,13 @@ class ProductService {
       .get(`/products/${productId}`)
       .set(apiConfig.defaultHeaders);
   }
+
+  searchProducts(keyword) {
+    return request(apiConfig.baseUrl)
+      .get("/products/search")
+      .query({ q: keyword })
+      .set(apiConfig.defaultHeaders);
+  }
 }
 
 export default ProductService;

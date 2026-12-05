@@ -62,3 +62,25 @@ Then(
     assert.ok(this.response.body.price > 0, "Price harus lebih dari 0!");
   },
 );
+
+// --- Search Product ---
+When(
+  "user searches for products with keyword {string}",
+  async function (keyword) {
+    this.response = await productService.searchProducts(keyword);
+  },
+);
+
+Then("the search results should match keyword {string}", function (keyword) {
+  const lowerKeyword = keyword.toLowerCase();
+  const allMatch = this.response.body.products.every((product) => {
+    const searchableText =
+      `${product.title} ${product.description} ${product.category}`.toLowerCase();
+    return searchableText.includes(lowerKeyword);
+  });
+
+  assert.ok(
+    allMatch,
+    `Ditemukan produk yang tidak mengandung kata kunci "${keyword}"!`,
+  );
+});
